@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCH Opportunities</title>
+<style>
+:root{
+  --bg:#080a0d; --panel:#10141a; --panel2:#151a21; --line:#252c35;
+  --text:#f4f5f7; --muted:#929ba8; --gold:#c5a15a; --gold2:#e1c681;
+  --green:#71c79a; --red:#df7777; --blue:#7da8df;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--gold2)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#0b0e12;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:10}
+.brand{padding:6px 10px 26px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand small{color:var(--gold);font-weight:800;letter-spacing:2px}
+.brand h2{margin:8px 0 0;font-size:20px}
+.nav button{width:100%;border:0;background:transparent;color:var(--muted);text-align:left;padding:12px 13px;border-radius:9px;margin:3px 0}
+.nav button:hover,.nav button.active{background:#181d24;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--gold)}
+.nav .section{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:#59616c;padding:20px 13px 6px}
+.student{position:absolute;bottom:18px;left:16px;right:16px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.student strong{display:block;font-size:13px}.student span{font-size:11px;color:var(--muted)}
+.main{margin-left:245px;width:calc(100% - 245px);padding:34px 42px 60px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:30px}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+h1{font-size:34px;margin:7px 0 0;letter-spacing:-1px}
+h2{font-size:21px;margin:0 0 8px} h3{font-size:16px;margin:0 0 8px}
+.muted{color:var(--muted);line-height:1.65}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel2);color:#fff;padding:10px 15px;border-radius:8px}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#111;font-weight:800}
+.btn.link{border:0;background:none;color:var(--gold2);padding:0;font-weight:700;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.stat strong{display:block;font-size:29px;margin:8px 0 3px}.stat span{color:var(--muted);font-size:12px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.tag{padding:6px 9px;background:#1a2028;border:1px solid #303844;border-radius:99px;font-size:11px;color:#cdd2d9}
+.goldtag{color:var(--gold2);border-color:#5a4b2c;background:#211c12}
+.timeline{margin-top:18px}
+.item{display:grid;grid-template-columns:78px 18px 1fr;gap:14px;position:relative;padding-bottom:24px}
+.date{font-size:12px;font-weight:800;color:var(--gold);text-align:right;padding-top:2px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--gold);margin-top:4px;position:relative}
+.dot:after{content:"";position:absolute;left:4px;top:10px;width:1px;height:90px;background:#39404a}
+.item:last-child .dot:after{display:none}
+.item h3{font-size:15px}.meta{font-size:12px;color:var(--muted)}
+.badge{display:inline-block;font-size:10px;padding:4px 7px;border-radius:5px;background:#202731;color:#bfc6cf;margin-top:7px}
+.badge.open{color:#91d4ae;background:#17261e}.badge.deadline{color:#e3b2b2;background:#2a1b1d}.badge.new{color:#bcd6f5;background:#182430}
+.search{width:100%;background:#0b0e12;border:1px solid var(--line);color:#fff;border-radius:8px;padding:12px}
+.filters{display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}.filters select{background:var(--panel);color:#fff;border:1px solid var(--line);padding:10px;border-radius:8px}
+.empty{padding:30px 10px;text-align:center}
+.opps{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.opp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.opp .topline{display:flex;justify-content:space-between;gap:10px}.opp .datebox{color:var(--gold);font-size:11px;font-weight:800;text-align:right}
+.opp .viewlink{margin-top:14px}
+.form{max-width:760px}.field{margin:17px 0}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#d5d9df}
+.field input,.field select,.field textarea{width:100%;background:#0b0e12;border:1px solid var(--line);color:#fff;padding:12px;border-radius:8px;outline:none}
+.field input:invalid:not(:placeholder-shown){border-color:var(--red)}
+.field textarea{min-height:120px;resize:vertical}.checkgrid{display:flex;flex-wrap:wrap;gap:8px}.check{padding:9px 11px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;font-size:12px;cursor:pointer}.check input{position:absolute;opacity:0;width:1px;height:1px}.check:has(input:checked){border-color:var(--gold);color:var(--gold2);background:#211c12}.check:has(input:focus-visible){outline:2px solid var(--gold2);outline-offset:2px}
+.profile{display:grid;grid-template-columns:180px 1fr;gap:25px}.avatar{width:120px;height:120px;border-radius:50%;background:#1a2028;border:1px solid var(--line);display:grid;place-items:center;font-size:34px;color:var(--gold);font-weight:800}
+.notice{border:1px solid #4b4027;background:#19160f;padding:15px;border-radius:9px;color:#d6c38f;margin-bottom:20px}
+.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{text-align:left;padding:12px;border-bottom:1px solid var(--line);font-size:12px}.admin-table th{color:var(--gold);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.page{display:none}.page.active{display:block}
+.toast{position:fixed;right:25px;bottom:25px;background:#f3f3f3;color:#111;padding:13px 17px;border-radius:8px;font-weight:700;display:none;box-shadow:0 10px 35px #0008;z-index:20}
+.modal-overlay{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:26px;max-width:520px;width:100%;max-height:85vh;overflow:auto;position:relative}
+.modal .close{position:absolute;top:14px;right:14px;background:transparent;border:0;color:var(--muted);font-size:20px;line-height:1;padding:4px}
+.modal .datebox{color:var(--gold);font-weight:800;font-size:12px;margin-bottom:10px;letter-spacing:1px}
+@media(max-width:850px){
+ .sidebar{width:70px;padding:15px 8px}.brand h2,.brand small,.nav button span,.nav .section,.student{display:none}
+ .main{margin-left:70px;width:calc(100% - 70px);padding:25px 20px}
+ .grid,.opps{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.profile{grid-template-columns:1fr}
+ .nav button{text-align:center;font-size:18px}.top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand"><small>CCH</small><h2>Opportunities</h2></div>
+  <nav class="nav" id="mainNav">
+    <button class="active" data-nav="dashboard" aria-current="page" aria-label="Dashboard"><span aria-hidden="true">⌂</span> <span>Dashboard</span></button>
+    <button data-nav="opportunities" aria-label="Opportunities"><span aria-hidden="true">◈</span> <span>Opportunities</span></button>
+    <button data-nav="timeline" aria-label="My Timeline"><span aria-hidden="true">◷</span> <span>My Timeline</span></button>
+    <div class="section">Your input</div>
+    <button data-nav="submit" aria-label="Submit Opportunity"><span aria-hidden="true">＋</span> <span>Submit Opportunity</span></button>
+    <button data-nav="feedback" aria-label="Improve an Event"><span aria-hidden="true">↗</span> <span>Improve an Event</span></button>
+    <div class="section">Account</div>
+    <button data-nav="interests" aria-label="My Interests"><span aria-hidden="true">☆</span> <span>My Interests</span></button>
+    <button data-nav="profile" aria-label="Profile"><span aria-hidden="true">●</span> <span>Profile</span></button>
+    <div class="section">Council</div>
+    <button data-nav="admin" aria-label="Council View"><span aria-hidden="true">▣</span> <span>Council View</span></button>
+  </nav>
+  <div class="student" id="studentPanel"></div>
+</aside>
+
+<main class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="page active">
+  <div class="top">
+    <div><div class="kicker">CCH OPPORTUNITIES</div><h1>Good morning, <span id="dashName"></span>.</h1><p class="muted">Here are the opportunities that match your interests.</p></div>
+    <div class="actions"><button class="btn" data-nav="submit">＋ Submit</button><button class="btn primary" data-nav="timeline">View timeline →</button></div>
+  </div>
+
+  <div class="grid">
+    <div class="card stat"><span>YOUR MAJOR</span><strong id="statMajor"></strong><span>Selected major</span></div>
+    <div class="card stat"><span>YOUR INTERESTS</span><strong id="statInterestCount"></strong><span id="statInterestList"></span></div>
+    <div class="card stat"><span>UPCOMING</span><strong id="statUpcoming"></strong><span>Relevant opportunities found</span></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h2>Your next opportunities</h2><p class="muted">A personalized feed instead of searching through the full college calendar.</p>
+      <div class="timeline" id="dashTimeline"></div>
+    </div>
+    <div>
+      <div class="card"><h2>Your interests</h2><div class="tags" id="dashTags"></div><button class="btn" style="margin-top:18px;width:100%" data-nav="interests">Edit interests</button></div>
+      <div class="card" style="margin-top:16px"><h2>Make the council better</h2><p class="muted">Have an event idea? Think an existing event needs fixing?</p><button class="btn primary" style="width:100%" data-nav="feedback">Give feedback →</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPPORTUNITIES -->
+<section id="opportunities" class="page">
+  <div class="top"><div><div class="kicker">EXPLORE</div><h1>Opportunities</h1><p class="muted">Competitions, research, activities and programs.</p></div></div>
+  <label class="sr-only" for="search">Search opportunities</label>
+  <input id="search" class="search" placeholder="Search competitions, research, coding, debate...">
+  <div class="filters">
+    <label class="sr-only" for="category">Filter by category</label>
+    <select id="category"><option value="">All categories</option></select>
+    <label class="sr-only" for="deadline">Filter by deadline</label>
+    <select id="deadline"><option value="">All deadlines</option><option value="week">This week</option><option value="month">This month</option></select>
+  </div>
+  <div id="oppGrid" class="opps"></div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="page">
+  <div class="top"><div><div class="kicker">PERSONALIZED</div><h1>My Timeline</h1><p class="muted">Only opportunities relevant to your major and selected interests.</p></div></div>
+  <div class="card"><div class="timeline" id="fullTimeline"></div></div>
+</section>
+
+<!-- SUBMIT -->
+<section id="submit" class="page">
+  <div class="top"><div><div class="kicker">YOUR INPUT</div><h1>Submit an Opportunity</h1><p class="muted">Know a competition the college should tell cadets about?</p></div></div>
+  <div class="card form">
+    <div class="notice">This is the prototype of the proposed council system. Submissions are saved in your browser (localStorage) for this demo and can later be connected to a real database or council spreadsheet.</div>
+    <form id="submitForm">
+      <div class="field"><label for="subName">FULL NAME</label><input id="subName" required></div>
+      <div class="field"><label for="subKit">KIT NUMBER</label><input id="subKit" required pattern="[0-9]+" inputmode="numeric" title="Numbers only"></div>
+      <div class="field"><label for="subWing">WING</label><input id="subWing" required></div>
+      <div class="field"><label for="subClass">CLASS</label><input id="subClass" required></div>
+      <div class="field"><label for="subCompetition">COMPETITION / OPPORTUNITY</label><input id="subCompetition" required placeholder="e.g. International Essay Competition"></div>
+      <div class="field"><label for="subLink">LINK OR SOURCE (OPTIONAL)</label><input id="subLink" type="url" placeholder="Website, Instagram page, announcement, etc."></div>
+      <div class="field"><label for="subNotes">WHAT COMPETITIONS WOULD YOU LIKE TO PARTICIPATE IN OR RECOMMEND?</label><textarea id="subNotes" placeholder="Tell the council what you want to see..."></textarea></div>
+      <button class="btn primary" type="submit">Submit recommendation →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" class="page">
+  <div class="top"><div><div class="kicker">MAKE EVENTS BETTER</div><h1>Improve an Event</h1><p class="muted">Don't just tell us what event to organize. Tell us how existing events can improve.</p></div></div>
+  <div class="card form">
+    <form id="feedbackForm">
+      <div class="field"><label for="fbName">FULL NAME</label><input id="fbName" required placeholder="Your name"></div>
+      <div class="field"><label for="fbKit">KIT NUMBER</label><input id="fbKit" required pattern="[0-9]+" inputmode="numeric" title="Numbers only" placeholder="Your kit number"></div>
+      <div class="field"><label for="fbEvent">EVENT</label><input id="fbEvent" required placeholder="Which event are you talking about?"></div>
+      <div class="field"><label for="fbImprove">WHAT WOULD YOU LIKE TO SEE IMPROVED?</label><textarea id="fbImprove" required placeholder="Be specific. What currently doesn't work?"></textarea></div>
+      <div class="field"><label for="fbChange">WHAT WOULD YOU CHANGE?</label><textarea id="fbChange" placeholder="Your proposed solution..."></textarea></div>
+      <div class="field"><label id="fbImportanceLabel">HOW IMPORTANT IS THIS?</label><div class="checkgrid" role="radiogroup" aria-labelledby="fbImportanceLabel"><label class="check"><input type="radio" name="importance" value="Minor"> Minor</label><label class="check"><input type="radio" name="importance" value="Useful"> Useful</label><label class="check"><input type="radio" name="importance" value="Major issue"> Major issue</label></div></div>
+      <button class="btn primary" type="submit">Send feedback →</button>
+    </form>
+  </div>
+</section>
+
+<!-- INTERESTS -->
+<section id="interests" class="page">
+  <div class="top"><div><div class="kicker">PERSONALIZATION</div><h1>My Interests</h1><p class="muted">Choose what you care about. Your timeline uses these preferences.</p></div></div>
+  <div class="card form">
+    <form id="interestsForm">
+      <div class="field"><label for="major">YOUR SELECTED MAJOR</label>
+        <select id="major"><option>Computer Science</option><option>Mathematics</option><option>Physics</option><option>Biology</option><option>Chemistry</option><option>Humanities</option><option>Other</option></select>
+      </div>
+      <div class="field"><label id="hobbiesLabel">HOBBIES & INTERESTS</label>
+        <div class="checkgrid" id="hobbyGrid" role="group" aria-labelledby="hobbiesLabel"></div>
+      </div>
+      <button class="btn primary" type="submit">Save preferences →</button>
+    </form>
+  </div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+  <div class="top"><div><div class="kicker">ACCOUNT</div><h1>Profile</h1><p class="muted">Your student information.</p></div></div>
+  <div class="card profile">
+    <div><div class="avatar" id="profileAvatar"></div></div>
+    <div>
+      <h2 id="profileName"></h2><p class="muted" id="profileMeta"></p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+      <div class="grid">
+        <div><span class="muted" style="font-size:11px">MAJOR</span><p id="profileMajor"></p></div>
+        <div><span class="muted" style="font-size:11px">INTERESTS</span><p id="profileInterests"></p></div>
+        <div><span class="muted" style="font-size:11px">OPPORTUNITIES</span><p id="profileOppCount"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+  <div class="top"><div><div class="kicker">COUNCIL VIEW</div><h1>What cadets are asking for</h1><p class="muted">A council dashboard for turning student demand into action. New submissions made on this device appear here immediately.</p></div></div>
+  <div class="grid">
+    <div class="card stat"><span>SUBMISSIONS</span><strong id="statSubmissions"></strong><span>This term</span></div>
+    <div class="card stat"><span>TOP REQUEST</span><strong>Coding</strong><span>42 recommendations</span></div>
+    <div class="card stat"><span>EVENT FEEDBACK</span><strong id="statFeedback"></strong><span>Responses received</span></div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Recent recommendations</h2>
+    <table class="admin-table">
+      <thead><tr><th>Cadet</th><th>Request</th><th>Category</th><th>Status</th></tr></thead>
+      <tbody id="adminTableBody"></tbody>
+    </table>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>What this changes</h2>
+    <p class="muted">Instead of planning events from assumptions, the council can see what cadets actually request, identify repeated demand, collect feedback, and take concrete proposals to the relevant authorities.</p>
+  </div>
+</section>
+
+</main>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="oppModalOverlay" class="modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="oppModalTitle" tabindex="-1" id="oppModal">
+    <button class="close" id="oppModalClose" aria-label="Close">✕</button>
+    <div class="datebox" id="oppModalDate"></div>
+    <h2 id="oppModalTitle"></h2>
+    <p class="muted" id="oppModalDesc"></p>
+    <div class="tags" id="oppModalTags"></div>
+  </div>
+</div>
+
+<script>
+// ---------- data ----------
+const OPPORTUNITIES = [
+  { id:'icsc', title:'International Computer Science Competition', dateLabel:'17 AUG', dateSub:'PRE-FINAL', date:'2026-08-17', badgeType:'open', badgeLabel:'UPCOMING', category:'Computer Science', tags:['Computer Science','Coding'], desc:'A supervised online Computer Science competition. Perfect match for your selected major.' },
+  { id:'lumiere', title:'Lumiere Research Scholar Program', dateLabel:'23 AUG', dateSub:'FALL 2026', date:'2026-08-23', badgeType:'deadline', badgeLabel:'DEADLINE', category:'Research', tags:['Research','Computer Science'], desc:'Research opportunities across Computer Science, Data Science, Mathematics, Physics and more.' },
+  { id:'waicy', title:'WAICY — World AI Competition for Youth', dateLabel:'2026', dateSub:'AI', date:null, badgeType:'open', badgeLabel:'2026', category:'AI', tags:['AI','Coding'], desc:'Global youth AI competition with project and other AI-focused tracks.' },
+  { id:'essay', title:'Essay Writing Competition', dateLabel:'TBA', dateSub:'WRITING', date:null, badgeType:'open', badgeLabel:'COLLEGE', category:'Writing', tags:['Writing'], desc:'A writing opportunity recommended by cadets through the council system.' },
+  { id:'photo', title:'Photography Competition', dateLabel:'TBA', dateSub:'PHOTO', date:null, badgeType:'open', badgeLabel:'COLLEGE', category:'Photography', tags:['Photography'], desc:'A photography competition proposed through student demand.' },
+  { id:'debate', title:'Inter-House Public Speaking', dateLabel:'TBA', dateSub:'DEBATE', date:null, badgeType:'open', badgeLabel:'COLLEGE', category:'Debate', tags:['Debate'], desc:'Public speaking opportunity with registration details to be announced.' },
+];
+const ALL_HOBBIES = ['Coding','Writing','Photography','Debate','Public Speaking','Art','Sports','Music','Research','Entrepreneurship'];
+const DEFAULT_PROFILE = { name:'Muhammad Ahmad Rana', kit:'70093', wing:'Liaqat', class:'A-1', major:'Computer Science', interests:['Coding','Writing','Photography','Debate'] };
+const SEED_ADMIN_ROWS = [
+  { cadet:'Ahmad · #70093', request:'International coding competitions', category:'Computer Science', status:'New' },
+  { cadet:'Cadet #70112', request:'More junior Inter-Wing competitions', category:'Events', status:'Under review' },
+  { cadet:'Cadet #70044', request:'Open Indoors competition to seniors', category:'Events', status:'Under review' },
+  { cadet:'Cadet #70138', request:'Photography competition', category:'Creative', status:'New' },
+];
+const SEED_SUBMISSIONS_COUNT = 168;
+const SEED_FEEDBACK_COUNT = 73;
+
+// ---------- storage ----------
+function loadProfile(){ try{ return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem('cch_profile')) }; }catch(e){ return { ...DEFAULT_PROFILE }; } }
+function saveProfile(p){ localStorage.setItem('cch_profile', JSON.stringify(p)); }
+function loadList(key){ try{ return JSON.parse(localStorage.getItem(key)) || []; }catch(e){ return []; } }
+function saveList(key,list){ localStorage.setItem(key, JSON.stringify(list)); }
+
+let profile = loadProfile();
+
+// ---------- helpers ----------
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function initials(name){
+  return name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase() || '?';
+}
+function relevantSet(){
+  return new Set([profile.major, ...profile.interests]);
+}
+function matches(opp){
+  const rel = relevantSet();
+  return opp.tags.some(t=>rel.has(t)) || rel.has(opp.category);
+}
+function matchedOpportunities(){
+  return OPPORTUNITIES.filter(matches).slice().sort((a,b)=>{
+    if(a.date && b.date) return a.date.localeCompare(b.date);
+    if(a.date) return -1;
+    if(b.date) return 1;
+    return 0;
+  });
+}
+function daysFromToday(dateStr){
+  if(!dateStr) return null;
+  const today = new Date(); today.setHours(0,0,0,0);
+  const target = new Date(dateStr + 'T00:00:00');
+  return Math.round((target - today) / 86400000);
+}
+
+// ---------- nav ----------
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>{
+    const active = b.dataset.nav === id;
+    b.classList.toggle('active', active);
+    if(active) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current');
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('[data-nav]');
+  if(btn){ showPage(btn.dataset.nav); }
+});
+
+// ---------- rendering ----------
+function badgeClass(type){ return type==='open' ? 'badge open' : type==='deadline' ? 'badge deadline' : 'badge'; }
+
+function renderStudentPanel(){
+  document.getElementById('studentPanel').innerHTML =
+    `<strong>${escapeHtml(profile.name)}</strong><span>#${escapeHtml(profile.kit)} · ${escapeHtml(profile.class)} · ${escapeHtml(profile.wing)}</span>`;
+}
+
+function renderDashboard(){
+  document.getElementById('dashName').textContent = profile.name.split(' ')[0] || profile.name;
+  document.getElementById('statMajor').textContent = profile.major;
+  document.getElementById('statInterestCount').textContent = profile.interests.length;
+  document.getElementById('statInterestList').textContent = profile.interests.join(' · ') || 'None selected';
+  const matched = matchedOpportunities();
+  document.getElementById('statUpcoming').textContent = matched.length;
+
+  document.getElementById('dashTimeline').innerHTML = matched.slice(0,3).map(o=>`
+    <div class="item">
+      <div class="date">${escapeHtml(o.dateLabel)}</div><div class="dot"></div>
+      <div><h3>${escapeHtml(o.title)}</h3><div class="meta">${escapeHtml(o.category)} · ${escapeHtml(o.tags.join(', '))}</div>
+      <span class="${badgeClass(o.badgeType)}">${escapeHtml(o.badgeLabel)}</span></div>
+    </div>`).join('') || '<p class="muted">No matches yet — pick some interests to see opportunities here.</p>';
+
+  document.getElementById('dashTags').innerHTML =
+    `<span class="tag goldtag">${escapeHtml(profile.major)}</span>` +
+    profile.interests.map(i=>`<span class="tag">${escapeHtml(i)}</span>`).join('');
+}
+
+function renderOpportunities(){
+  const catSelect = document.getElementById('category');
+  if(!catSelect.dataset.populated){
+    const cats = [...new Set(OPPORTUNITIES.map(o=>o.category))].sort();
+    catSelect.innerHTML = '<option value="">All categories</option>' + cats.map(c=>`<option>${escapeHtml(c)}</option>`).join('');
+    catSelect.dataset.populated = '1';
+  }
+  filterOpps();
+}
+
+function filterOpps(){
+  const q = (document.getElementById('search').value || '').toLowerCase();
+  const cat = document.getElementById('category').value;
+  const range = document.getElementById('deadline').value;
+  const list = OPPORTUNITIES.filter(o=>{
+    const text = `${o.title} ${o.desc} ${o.category} ${o.tags.join(' ')}`.toLowerCase();
+    if(q && !text.includes(q)) return false;
+    if(cat && o.category !== cat) return false;
+    if(range){
+      const d = daysFromToday(o.date);
+      if(d===null || d < 0) return false;
+      if(range==='week' && d > 7) return false;
+      if(range==='month' && d > 31) return false;
+    }
+    return true;
+  });
+  const grid = document.getElementById('oppGrid');
+  grid.innerHTML = list.map(o=>`
+    <article class="opp">
+      <div class="topline">
+        <div><span class="${badgeClass(o.badgeType)}">${escapeHtml(o.badgeLabel)}</span><h3 style="margin-top:10px">${escapeHtml(o.title)}</h3></div>
+        <div class="datebox">${escapeHtml(o.dateLabel)}<br>${escapeHtml(o.dateSub)}</div>
+      </div>
+      <p class="muted">${escapeHtml(o.desc)}</p>
+      <div class="tags">${o.tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+      <button class="btn link viewlink" data-open="${o.id}">View details →</button>
+    </article>`).join('') || '<div class="empty muted">No opportunities match your search or filters.</div>';
+}
+
+function renderTimeline(){
+  const matched = matchedOpportunities();
+  document.getElementById('fullTimeline').innerHTML = matched.map(o=>`
+    <div class="item">
+      <div class="date">${escapeHtml(o.dateLabel)}</div><div class="dot"></div>
+      <div><h3>${escapeHtml(o.title)}</h3><div class="meta">${escapeHtml(o.category)} · ${escapeHtml(o.tags.join(', '))}</div>
+      <p class="muted">Relevant because you selected ${escapeHtml(o.category)}${o.tags.some(t=>profile.interests.includes(t)) ? ' and matching interests' : ''}.</p>
+      <button class="btn primary" data-open="${o.id}">View opportunity</button></div>
+    </div>`).join('') || '<p class="muted">No opportunities match your major or interests yet.</p>';
+}
+
+function renderInterestsForm(){
+  document.getElementById('major').value = profile.major;
+  document.getElementById('hobbyGrid').innerHTML = ALL_HOBBIES.map(h=>`
+    <label class="check"><input type="checkbox" value="${escapeHtml(h)}" ${profile.interests.includes(h)?'checked':''}> ${escapeHtml(h)}</label>
+  `).join('');
+}
+
+function renderProfile(){
+  document.getElementById('profileAvatar').textContent = initials(profile.name);
+  document.getElementById('profileName').textContent = profile.name;
+  document.getElementById('profileMeta').textContent = `Kit #${profile.kit} · ${profile.class} · ${profile.wing} Wing`;
+  document.getElementById('profileMajor').textContent = profile.major;
+  document.getElementById('profileInterests').textContent = profile.interests.join(', ') || 'None selected';
+  document.getElementById('profileOppCount').textContent = `${matchedOpportunities().length} relevant`;
+}
+
+function renderAdmin(){
+  const submissions = loadList('cch_submissions');
+  const feedback = loadList('cch_feedback');
+  document.getElementById('statSubmissions').textContent = SEED_SUBMISSIONS_COUNT + submissions.length;
+  document.getElementById('statFeedback').textContent = SEED_FEEDBACK_COUNT + feedback.length;
+
+  const liveRows = submissions.slice().reverse().map(s=>({
+    cadet:`${s.name} · #${s.kit}`, request:s.competition, category:'Submitted', status:'New'
+  })).concat(feedback.slice().reverse().map(f=>({
+    cadet:`${f.name} · #${f.kit}`, request:`Feedback: ${f.event}`, category:'Feedback', status:'New'
+  })));
+
+  const rows = liveRows.concat(SEED_ADMIN_ROWS);
+  document.getElementById('adminTableBody').innerHTML = rows.map(r=>`
+    <tr><td>${escapeHtml(r.cadet)}</td><td>${escapeHtml(r.request)}</td><td>${escapeHtml(r.category)}</td>
+    <td><span class="badge ${r.status==='New'?'new':''}">${escapeHtml(r.status)}</span></td></tr>
+  `).join('');
+}
+
+function renderAll(){
+  renderStudentPanel();
+  renderDashboard();
+  renderOpportunities();
+  renderTimeline();
+  renderInterestsForm();
+  renderProfile();
+  renderAdmin();
+}
+
+// ---------- opportunity detail modal ----------
+const oppOverlay = document.getElementById('oppModalOverlay');
+const oppModal = document.getElementById('oppModal');
+function openOppDetail(id){
+  const o = OPPORTUNITIES.find(x=>x.id===id);
+  if(!o) return;
+  document.getElementById('oppModalDate').textContent = `${o.dateLabel} · ${o.dateSub}`;
+  document.getElementById('oppModalTitle').textContent = o.title;
+  document.getElementById('oppModalDesc').textContent = o.desc;
+  document.getElementById('oppModalTags').innerHTML = o.tags.map(t=>`<span class="tag">${escapeHtml(t)}</span>`).join('');
+  oppOverlay.classList.add('open');
+  oppModal.focus();
+}
+function closeOppDetail(){
+  oppOverlay.classList.remove('open');
+}
+document.addEventListener('click', e=>{
+  const opener = e.target.closest('[data-open]');
+  if(opener){ openOppDetail(opener.dataset.open); }
+  if(e.target === oppOverlay || e.target.id === 'oppModalClose'){ closeOppDetail(); }
+});
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && oppOverlay.classList.contains('open')) closeOppDetail();
+});
+
+// ---------- toast ----------
+function showToast(message){
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(()=>toast.style.display='none', 3000);
+}
+
+// ---------- filters ----------
+document.getElementById('search').addEventListener('input', filterOpps);
+document.getElementById('category').addEventListener('change', filterOpps);
+document.getElementById('deadline').addEventListener('change', filterOpps);
+
+// ---------- forms ----------
+document.getElementById('submitForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const entry = {
+    name: document.getElementById('subName').value.trim(),
+    kit: document.getElementById('subKit').value.trim(),
+    wing: document.getElementById('subWing').value.trim(),
+    class: document.getElementById('subClass').value.trim(),
+    competition: document.getElementById('subCompetition').value.trim(),
+    link: document.getElementById('subLink').value.trim(),
+    notes: document.getElementById('subNotes').value.trim(),
+  };
+  const list = loadList('cch_submissions');
+  list.push(entry);
+  saveList('cch_submissions', list);
+  e.target.reset();
+  document.getElementById('subName').value = profile.name;
+  document.getElementById('subKit').value = profile.kit;
+  document.getElementById('subWing').value = profile.wing + ' Wing';
+  document.getElementById('subClass').value = profile.class;
+  renderAdmin();
+  showToast('Opportunity submitted — the council has received your recommendation.');
+});
+
+document.getElementById('feedbackForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const importance = document.querySelector('input[name="importance"]:checked');
+  const entry = {
+    name: document.getElementById('fbName').value.trim(),
+    kit: document.getElementById('fbKit').value.trim(),
+    event: document.getElementById('fbEvent').value.trim(),
+    improve: document.getElementById('fbImprove').value.trim(),
+    change: document.getElementById('fbChange').value.trim(),
+    importance: importance ? importance.value : null,
+  };
+  const list = loadList('cch_feedback');
+  list.push(entry);
+  saveList('cch_feedback', list);
+  e.target.reset();
+  renderAdmin();
+  showToast('Feedback submitted — thank you for helping improve CCH events.');
+});
+
+document.getElementById('interestsForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  profile.major = document.getElementById('major').value;
+  profile.interests = [...document.querySelectorAll('#hobbyGrid input:checked')].map(i=>i.value);
+  saveProfile(profile);
+  renderAll();
+  showToast('Preferences saved — your timeline has been updated.');
+});
+
+// ---------- init ----------
+document.getElementById('subName').value = profile.name;
+document.getElementById('subKit').value = profile.kit;
+document.getElementById('subWing').value = profile.wing + ' Wing';
+document.getElementById('subClass').value = profile.class;
+renderAll();
+</script>
+
+</body>
+</html>
